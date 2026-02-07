@@ -8,6 +8,7 @@ import org.apache.catalina.startup.Tomcat;
 
 public class Main {
   public static void main(String[] args) {
+    
     // Create Tomcat instance
     Tomcat tomcat = new Tomcat();
     tomcat.setPort(8080); // Set server port
@@ -18,6 +19,10 @@ public class Main {
     // Create and configure context
     Context ctx = tomcat.addWebapp("", new File("webapps/ROOT").getAbsolutePath());
     System.out.println("Root path (web apps): " + new File("webapps/ROOT").getAbsolutePath());
+
+    // add and map the servlet
+    tomcat.addServlet("", "SimpleMessage", new SimpleMessage());
+    ctx.addServletMappingDecoded("/SimpleMessage", "SimpleMessage");
 
     File rootDir = new File("webapps/ROOT");
     if (rootDir.exists() && rootDir.isDirectory()) {
@@ -44,8 +49,10 @@ public class Main {
       tomcat.start();
       System.out.println("Tomcat started successfully.");
       tomcat.getServer().await();
-    } catch (LifecycleException e) {
+    } 
+    catch (LifecycleException e) {
       e.printStackTrace();
     }
+  
   }
 }
