@@ -24,6 +24,9 @@ public class Main {
     tomcat.addServlet("", "SimpleMessage", new SimpleMessage());
     ctx.addServletMappingDecoded("/SimpleMessage", "SimpleMessage");
 
+    tomcat.addServlet("", "generateValidHTML", new generateValidHTML());
+    ctx.addServletMappingDecoded("/generateValidHTML", "generateValidHTML");
+
     File rootDir = new File("webapps/ROOT");
     if (rootDir.exists() && rootDir.isDirectory()) {
       for (String fileName : rootDir.list()) {
