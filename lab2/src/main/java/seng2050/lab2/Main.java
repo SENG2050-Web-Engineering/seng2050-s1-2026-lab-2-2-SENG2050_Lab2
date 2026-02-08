@@ -38,6 +38,24 @@ public class Main {
     // Map the servlet
     ctx.addServletMappingDecoded("/HelloWorld", "HelloWorldServlet");
 
+    // added lab 2 content
+    // Add and map the servlet
+    tomcat.addServlet("", "SimpleMessage", new SimpleMessage());
+    ctx.addServletMappingDecoded("/SimpleMessage", "SimpleMessage");
+
+    // Add and map the generateValidHTML servlet
+    tomcat.addServlet("", "GenerateValidHTML", new GenerateValidHTML());
+    ctx.addServletMappingDecoded("/generateValidHTML", "GenerateValidHTML");
+
+
+    // Add and map the GreetingServlet servlet
+    tomcat.addServlet("", "GreetingServlet", new GreetingServlet());
+    ctx.addServletMappingDecoded("/GreetingServlet", "GreetingServlet");
+
+    // Add and map the HtmlGenTestServlet servlet
+    tomcat.addServlet("", "HtmlGenTest", new HtmlGenTestServlet());
+    ctx.addServletMappingDecoded("/HtmlGenTest", "HtmlGenTest");
+
     // Start Tomcat
     try {
       tomcat.getConnector();
