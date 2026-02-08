@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse; 
     
 public class GreetingServlet extends HttpServlet{
-    protected void doGet (HttpServletRequest req, HttpServletResponse resp) 
+    protected void doPost (HttpServletRequest req, HttpServletResponse resp) 
     throws ServletException, IOException {
         String firstName = req.getParameter("firstName");
         String lastName = req.getParameter("lastName");
